@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #28a745; /* Vert au lieu de bleu */
+  --color-secondary: #ff001e;
+  --color-accent: #FB5607;
+  --color-success: #11ff00;
+  --color-danger: #ff0000;
+  
+  --background-primary: #ffffff;
+  --background-secondary: #f8f9fa;
+  --background-dark: #1a1a2e;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-light: #ffffff;
+  
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+  --shadow-color: rgba(0,0,0,0.1);
+  --border-color: #e9ecef;
+  
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body{
+    background-color: var(--background-secondary);
+    background: linear-gradient(to right, var(--background-primary), var(--background-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.container{
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px var(--shadow-color);
+    position: relative;
+    overflow: hidden;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+    border: 1px solid var(--border-color);
+}
+
+.container p{
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.3px;
+    margin: 20px 0;
+    color: var(--text-secondary);
+}
+
+.container span{
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.container a{
+    color: var(--color-primary);
+    font-size: 13px;
+    text-decoration: none;
+    margin: 15px 0 10px;
+    transition: var(--transition);
+}
+
+.container a:hover{
+    color: #218838;
+    text-decoration: underline;
+}
+
+.container button{
+    background-color: var(--color-primary);
+    color: var(--text-light);
+    font-size: 12px;
+    padding: 12px 45px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.container button:hover{
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.container button.hidden{
+    background-color: transparent;
+    border-color: var(--text-light);
+}
+
+.container button.hidden:hover{
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.container form{
+    background-color: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    height: 100%;
+}
+
+.container input{
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    margin: 8px 0;
+    padding: 12px 15px;
+    font-size: 13px;
+    border-radius: 8px;
+    width: 100%;
+    outline: none;
+    transition: var(--transition);
+    color: var(--text-primary);
+}
+
+.container input:focus{
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+}
+
+.form-container{
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.sign-in{
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+.container.active .sign-in{
+    transform: translateX(100%);
+}
+
+.sign-up{
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.container.active .sign-up{
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: move 0.6s;
+}
+
+@keyframes move{
+    0%, 49.99%{
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100%{
+        opacity: 1;
+        z-index: 5;
+    }
+}
+
+.social-icons{
+    margin: 20px 0;
+}
+
+.social-icons a{
+    border: 1px solid var(--border-color);
+    border-radius: 20%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 3px;
+    width: 40px;
+    height: 40px;
+    transition: var(--transition);
+    background-color: var(--background-secondary);
+}
+
+.social-icons a:hover{
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--text-light);
+    transform: translateY(-2px);
+}
+
+.toggle-container{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.6s ease-in-out;
+    border-radius: 150px 0 0 100px;
+    z-index: 1000;
+}
+
+.container.active .toggle-container{
+    transform: translateX(-100%);
+    border-radius: 0 150px 100px 0;
+}
+
+.toggle{
+    background-color: var(--color-primary);
+    height: 100%;
+    background: linear-gradient(to right, var(--color-primary), #218838);
+    color: var(--text-light);
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.container.active .toggle{
+    transform: translateX(50%);
+}
+
+.toggle-panel{
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 30px;
+    text-align: center;
+    top: 0;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.toggle-panel h1{
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.toggle-panel p{
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+.toggle-left{
+    transform: translateX(-200%);
+}
+
+.container.active .toggle-left{
+    transform: translateX(0);
+}
+
+.toggle-right{
+    right: 0;
+    transform: translateX(0);
+}
+
+.container.active .toggle-right{
+    transform: translateX(200%);
+}
+
+/* Styles supplémentaires pour améliorer le design */
+.form-header{
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.form-header h1{
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.form-header p{
+    color: var(--text-secondary);
+}
+
+.forgot-password{
+    align-self: flex-end;
+    margin-bottom: 20px;
+}
+
+.remember-me{
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    margin: 10px 0;
+}
+
+.remember-me input{
+    width: auto;
+    margin-right: 8px;
+}
+
+.remember-me label{
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container{
+        width: 90%;
+        min-height: 600px;
+    }
+    
+    .toggle-container{
+        display: none;
+    }
+    
+    .sign-in, .sign-up{
+        width: 100%;
+    }
+    
+    .container.active .sign-in{
+        transform: translateX(100%);
+    }
+    
+    .container.active .sign-up{
+        transform: translateX(0);
+    }
+}
+
+/* Animation d'apparition pour les éléments du formulaire */
+.form-container form > * {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Délais d'animation progressifs pour les éléments du formulaire */
+.form-container form > *:nth-child(1) { animation-delay: 0.1s; }
+.form-container form > *:nth-child(2) { animation-delay: 0.2s; }
+.form-container form > *:nth-child(3) { animation-delay: 0.3s; }
+.form-container form > *:nth-child(4) { animation-delay: 0.4s; }
+.form-container form > *:nth-child(5) { animation-delay: 0.5s; }
+.form-container form > *:nth-child(6) { animation-delay: 0.6s; }

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - GlycAmed</title>
+    <link rel="stylesheet" href="FAQ.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>GlycAmed</h1>
+                    <span>Communauté Amed</span>
+                </div>
+                <div class="nav-links">
+                    <a href="PagePrincipal.html" class="nav-link">Accueil</a>
+                    <a href="feature.html" class="nav-link">Fonctionnalités</a>
+                    <a href="communaute.html" class="nav-link">Communauté</a>
+                    <a href="faq.html" class="nav-link active">FAQ</a>
+                </div>
+                <div class="auth-buttons">
+                    <a class="btn btn-outline" href="connexion-inscription.html">Se connecter</a>
+                    <a class="btn btn-primary" href="connexion-inscription.html">S'inscrire</a>
+                </div>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Hero FAQ -->
+    <section class="faq-hero">
+        <div class="container">
+            <div class="faq-hero-content">
+                <h1>Foire Aux Questions</h1>
+                <p>Trouvez rapidement des réponses à vos questions sur GlycAmed</p>
+                <div class="search-box">
+                    <input type="text" placeholder="Rechercher une question..." id="faq-search">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-categories">
+                <button class="category-btn active" data-category="general">Général</button>
+                <button class="category-btn" data-category="compte">Compte</button>
+                <button class="category-btn" data-category="donnees">Données</button>
+                <button class="category-btn" data-category="sante">Santé</button>
+            </div>
+
+            <div class="faq-container">
+                <!-- Catégorie Général -->
+                <div class="faq-category active" id="general">
+                    <h2>Questions Générales</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Qu'est-ce que GlycAmed ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>GlycAmed est une plateforme communautaire de suivi de la consommation de sucre et de caféine. Notre objectif est d'aider les utilisateurs à prendre conscience de leurs habitudes alimentaires et à améliorer leur santé grâce à un suivi personnalisé et des données collectives.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment fonctionne GlycAmed ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>GlycAmed vous permet de suivre quotidiennement votre consommation de sucre et de caféine. Vous pouvez saisir manuellement vos consommations ou les importer depuis d'autres applications. La plateforme analyse vos données, vous donne des insights personnalisés et vous permet de comparer vos progrès avec la communauté.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>GlycAmed est-il gratuit ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Oui, GlycAmed propose une version gratuite complète avec toutes les fonctionnalités essentielles de suivi. Nous proposons également une version Premium avec des fonctionnalités avancées comme des analyses détaillées, des objectifs personnalisés et un support prioritaire.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>GlycAmed remplace-t-il un avis médical ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Non, GlycAmed est un outil de suivi et de sensibilisation, mais ne remplace pas un avis médical professionnel. Si vous avez des préoccupations concernant votre santé, consultez toujours un professionnel de santé qualifié.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catégorie Compte -->
+                <div class="faq-category" id="compte">
+                    <h2>Compte et Profil</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment créer un compte ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Pour créer un compte, cliquez sur le bouton "S'inscrire" en haut à droite de la page d'accueil. Vous devrez fournir une adresse email valide, créer un mot de passe et accepter nos conditions d'utilisation. Une fois votre compte créé, vous pourrez compléter votre profil avec vos informations personnelles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Que faire si j'ai oublié mon mot de passe ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sur la page de connexion, cliquez sur "Mot de passe oublié". Vous recevrez un email avec un lien pour réinitialiser votre mot de passe. Ce lien est valable pendant 24 heures.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment modifier mes informations personnelles ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Connectez-vous à votre compte, allez dans "Mon profil" et cliquez sur "Modifier". Vous pourrez alors mettre à jour vos informations personnelles, vos objectifs de santé et vos préférences.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment supprimer mon compte ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Dans les paramètres de votre compte, vous trouverez l'option "Supprimer mon compte". Cette action est irréversible et entraînera la suppression de toutes vos données personnelles de nos serveurs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catégorie Données -->
+                <div class="faq-category" id="donnees">
+                    <h2>Données et Confidentialité</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment sont utilisées mes données ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Vos données personnelles sont utilisées pour personnaliser votre expérience et vous fournir des insights pertinents. Les données anonymisées et agrégées sont utilisées pour les statistiques communautaires. Nous ne vendons jamais vos données personnelles à des tiers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Mes données sont-elles sécurisées ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Oui, nous utilisons un chiffrement de bout en bout pour protéger vos données. Toutes les données sont stockées sur des serveurs sécurisés conformes aux normes de sécurité les plus strictes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Puis-je exporter mes données ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Oui, dans la section "Mes données" de votre compte, vous pouvez exporter toutes vos données personnelles au format CSV ou JSON.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment fonctionne la communauté Amed ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>La communauté Amed est un espace où les utilisateurs partagent anonymement leurs données pour créer des statistiques collectives. Cela nous permet d'identifier des tendances et de fournir des recommandations plus précises à tous les membres.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catégorie Santé -->
+                <div class="faq-category" id="sante">
+                    <h2>Santé et Suivi</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment suivre ma consommation de sucre ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Dans votre tableau de bord, cliquez sur "Ajouter une consommation". Vous pouvez rechercher des aliments dans notre base de données ou saisir manuellement la quantité de sucre consommée. L'application calculera automatiquement le total quotidien.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Quelles sont les limites recommandées pour le sucre et la caféine ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Nous suivons les recommandations de l'OMS : maximum 25g de sucre ajouté par jour pour un adulte. Pour la caféine, la limite recommandée est d'environ 400mg par jour pour un adulte en bonne santé. Ces limites peuvent être personnalisées selon votre profil.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment définir des objectifs personnalisés ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Dans la section "Objectifs" de votre profil, vous pouvez définir des limites personnalisées pour le sucre et la caféine. Vous pouvez également créer des objectifs de réduction progressive sur plusieurs semaines.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment fonctionnent les alertes ?</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>L'application vous envoie une notification lorsque vous approchez ou dépassez vos limites quotidiennes. Vous pouvez personnaliser ces alertes dans les paramètres de notification.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Contact -->
+            <div class="faq-contact">
+                <h2>Vous n'avez pas trouvé de réponse ?</h2>
+                <p>Notre équipe est là pour vous aider</p>
+                <button class="btn btn-primary">Contactez-nous</button>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>GlycAmed</h3>
+                    <p>Communauté Amed pour une santé collective</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Communauté</h4>
+                        <a href="PagePrincipal.html">Acceuil</a>
+                        <a href="feature.html">Fonctionnalités</a>
+                        <a href="about.html">About</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GlycAmed. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="FAQ.js"></script>
+</body>
+</html>

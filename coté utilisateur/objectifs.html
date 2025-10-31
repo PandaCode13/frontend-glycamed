@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objectifs - GlycAmed</title>
+    <link rel="stylesheet" href="tableau-bord.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>GlycAmed</h1>
+                    <span class="logo-subtitle">Suivi Sucre & Caféine</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <nav class="main-nav">
+                    <ul class="nav-links">
+                        <li><a href="tableau-bord.html" class="nav-link">🏠 Tableau de Bord</a></li>
+                        <li><a href="mesures.html" class="nav-link">📊 Mes Mesures</a></li>
+                        <li><a href="journal.html" class="nav-link">📝 Journal</a></li>
+                        <li><a href="rapports.html" class="nav-link">📈 Rapports</a></li>
+                        <li><a href="objectifs.html" class="nav-link active">🎯 Objectifs</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">Mode Sombre</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-toggle" id="userToggle">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Utilisateur&background=28a745&color=fff" alt="Avatar">
+                        </div>
+                        <span class="user-name">Marie D.</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profil.html" class="dropdown-item">👤 Mon Profil</a>
+                        <a href="parametres.html" class="dropdown-item">⚙️ Paramètres</a>
+                        <a href="aide.html" class="dropdown-item">❓ Aide & Support</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout">🚪 Déconnexion</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2>Mes Objectifs</h2>
+                <p>Définissez et suivez vos objectifs de santé</p>
+            </div>
+
+            <!-- Current Goals Progress -->
+            <section class="goals-progress">
+                <h3>Progression des Objectifs</h3>
+                <div class="progress-cards">
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <div class="progress-icon sugar">
+                                <span>🍬</span>
+                            </div>
+                            <div class="progress-info">
+                                <h4>Sucre Sanguin</h4>
+                                <p>Maintenir entre 0.8 et 1.4 g/L</p>
+                            </div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="progress-percentage">82%</div>
+                            <div class="progress-details">
+                                <span>Dans la cible: 23/28 jours</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 82%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <div class="progress-icon caffeine">
+                                <span>☕</span>
+                            </div>
+                            <div class="progress-info">
+                                <h4>Limite Caféine</h4>
+                                <p>Maximum 200 mg par jour</p>
+                            </div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="progress-percentage">65%</div>
+                            <div class="progress-details">
+                                <span>Respecté: 18/28 jours</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <div class="progress-icon measurement">
+                                <span>📊</span>
+                            </div>
+                            <div class="progress-info">
+                                <h4>Mesures Régulières</h4>
+                                <p>3 mesures de sucre par jour</p>
+                            </div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="progress-percentage">75%</div>
+                            <div class="progress-details">
+                                <span>Atteint: 21/28 jours</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Management -->
+            <section class="goals-management">
+                <div class="management-tabs">
+                    <button class="tab-btn active" data-tab="sugar">Objectifs Sucre</button>
+                    <button class="tab-btn" data-tab="caffeine">Objectifs Caféine</button>
+                    <button class="tab-btn" data-tab="habits">Habitudes</button>
+                </div>
+
+                <div class="tab-content active" id="sugar-tab">
+                    <div class="goal-form">
+                        <h4>Objectifs Sucre Sanguin</h4>
+                        <form id="sugarGoalsForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sugarTargetMin">Valeur cible minimale (g/L)</label>
+                                    <input type="number" id="sugarTargetMin" name="sugarTargetMin" step="0.1" value="0.8">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sugarTargetMax">Valeur cible maximale (g/L)</label>
+                                    <input type="number" id="sugarTargetMax" name="sugarTargetMax" step="0.1" value="1.4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sugarMeasurements">Mesures quotidiennes recommandées</label>
+                                <select id="sugarMeasurements" name="sugarMeasurements">
+                                    <option value="1">1 mesure par jour</option>
+                                    <option value="2">2 mesures par jour</option>
+                                    <option value="3" selected>3 mesures par jour</option>
+                                    <option value="4">4 mesures par jour</option>
+                                    <option value="5">5+ mesures par jour</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Enregistrer les objectifs</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="caffeine-tab">
+                    <div class="goal-form">
+                        <h4>Objectifs Caféine</h4>
+                        <form id="caffeineGoalsForm">
+                            <div class="form-group">
+                                <label for="caffeineDailyLimit">Limite quotidienne (mg)</label>
+                                <input type="number" id="caffeineDailyLimit" name="caffeineDailyLimit" value="200">
+                                <p class="form-help">Limite recommandée: 400 mg maximum pour un adulte</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="caffeineCutoffTime">Heure limite quotidienne</label>
+                                <input type="time" id="caffeineCutoffTime" name="caffeineCutoffTime" value="16:00">
+                                <p class="form-help">Éviter la caféine après cette heure pour un meilleur sommeil</p>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Enregistrer les objectifs</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="habits-tab">
+                    <div class="habits-list">
+                        <h4>Habitudes à Suivre</h4>
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <h5>Activité physique régulière</h5>
+                                <p>30 minutes d'activité modérée, 5 fois par semaine</p>
+                            </div>
+                            <div class="habit-actions">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <h5>Hydratation suffisante</h5>
+                                <p>1.5 à 2 litres d'eau par jour</p>
+                            </div>
+                            <div class="habit-actions">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <h5>Repas équilibrés</h5>
+                                <p>3 repas principaux + 2 collations si nécessaire</p>
+                            </div>
+                            <div class="habit-actions">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <h5>Sommeil régulier</h5>
+                                <p>7-8 heures de sommeil par nuit</p>
+                            </div>
+                            <div class="habit-actions">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reminders Section -->
+            <section class="reminders-section">
+                <div class="section-header">
+                    <h3>Rappels et Alertes</h3>
+                    <button class="btn-primary" id="addReminderBtn">+ Ajouter un rappel</button>
+                </div>
+
+                <div class="reminders-list">
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-time">08:00</div>
+                            <div class="reminder-details">
+                                <h5>Mesure de sucre à jeun</h5>
+                                <p>Rappel quotidien</p>
+                            </div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="action-btn edit">Modifier</button>
+                            <button class="action-btn delete">Supprimer</button>
+                        </div>
+                    </div>
+
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-time">13:00</div>
+                            <div class="reminder-details">
+                                <h5>Mesure après déjeuner</h5>
+                                <p>Rappel quotidien</p>
+                            </div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="action-btn edit">Modifier</button>
+                            <button class="action-btn delete">Supprimer</button>
+                        </div>
+                    </div>
+
+                    <div class="reminder-item">
+                        <div class="reminder-content">
+                            <div class="reminder-time">16:00</div>
+                            <div class="reminder-details">
+                                <h5>Dernière caféine de la journée</h5>
+                                <p>Rappel quotidien</p>
+                            </div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="action-btn edit">Modifier</button>
+                            <button class="action-btn delete">Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="aide.html">Aide</a>
+                    <a href="confidentialite.html">Confidentialité</a>
+                    <a href="conditions.html">Conditions d'utilisation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2023 GlycAmed. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="objectifs.js"></script>
+     <script src="tableau-bord.js"></script>
+</body>
+</html>

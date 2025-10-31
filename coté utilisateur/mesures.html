@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Mesures - GlycAmed</title>
+    <link rel="stylesheet" href="tableau-bord.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>GlycAmed</h1>
+                    <span class="logo-subtitle">Suivi Sucre & Caféine</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <nav class="main-nav">
+                    <ul class="nav-links">
+                        <li><a href="tableau-bord.html" class="nav-link">🏠 Tableau de Bord</a></li>
+                        <li><a href="mesures.html" class="nav-link active">📊 Mes Mesures</a></li>
+                        <li><a href="journal.html" class="nav-link">📝 Journal</a></li>
+                        <li><a href="rapports.html" class="nav-link">📈 Rapports</a></li>
+                        <li><a href="objectifs.html" class="nav-link">🎯 Objectifs</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">Mode Sombre</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-toggle" id="userToggle">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Utilisateur&background=28a745&color=fff" alt="Avatar">
+                        </div>
+                        <span class="user-name">Marie D.</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profil.html" class="dropdown-item">👤 Mon Profil</a>
+                        <a href="parametres.html" class="dropdown-item">⚙️ Paramètres</a>
+                        <a href="aide.html" class="dropdown-item">❓ Aide & Support</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout">🚪 Déconnexion</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2>Mes Mesures</h2>
+                <p>Gérez vos mesures de sucre et caféine</p>
+            </div>
+
+            <!-- Add Measure Form -->
+            <section class="form-section">
+                <div class="form-container">
+                    <h3>Nouvelle Mesure</h3>
+                    <form class="measure-form" id="measureForm">
+                        <div class="form-group">
+                            <label for="measureType">Type de mesure</label>
+                            <select id="measureType" name="measureType" required>
+                                <option value="">Sélectionnez un type</option>
+                                <option value="sugar">🍬 Sucre sanguin</option>
+                                <option value="caffeine">☕ Caféine</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="measureValue">Valeur</label>
+                            <input type="number" id="measureValue" name="measureValue" step="0.1" required placeholder="Ex: 1.2">
+                            <span class="unit" id="valueUnit">g/L</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="measureDate">Date et heure</label>
+                            <input type="datetime-local" id="measureDate" name="measureDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="measureContext">Contexte</label>
+                            <select id="measureContext" name="measureContext">
+                                <option value="">Sélectionnez un contexte</option>
+                                <option value="fasting">À jeun</option>
+                                <option value="before_meal">Avant repas</option>
+                                <option value="after_meal">Après repas</option>
+                                <option value="morning">Matin</option>
+                                <option value="afternoon">Après-midi</option>
+                                <option value="evening">Soir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="measureNotes">Notes supplémentaires</label>
+                            <textarea id="measureNotes" name="measureNotes" rows="3" placeholder="Symptômes, repas, activité..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">Annuler</button>
+                            <button type="submit" class="btn-primary">Enregistrer la mesure</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Measures History -->
+            <section class="history-section">
+                <div class="section-header">
+                    <h3>Historique des Mesures</h3>
+                    <div class="section-actions">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">Toutes</button>
+                            <button class="filter-btn" data-filter="sugar">Sucre</button>
+                            <button class="filter-btn" data-filter="caffeine">Caféine</button>
+                        </div>
+                        <div class="date-filter">
+                            <select id="dateRange">
+                                <option value="7">7 derniers jours</option>
+                                <option value="30">30 derniers jours</option>
+                                <option value="90">3 derniers mois</option>
+                                <option value="365">1 an</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="measures-grid">
+                    <!-- Les mesures seront chargées dynamiquement -->
+                    <div class="no-data" id="noData">
+                        <p>Aucune mesure enregistrée pour le moment</p>
+                        <button class="btn-primary" onclick="document.getElementById('measureForm').scrollIntoView()">
+                            Ajouter votre première mesure
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="aide.html">Aide</a>
+                    <a href="confidentialite.html">Confidentialité</a>
+                    <a href="conditions.html">Conditions d'utilisation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2023 GlycAmed. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="mesures.js"></script>
+
+</body>
+</html>

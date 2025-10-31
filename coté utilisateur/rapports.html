@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapports - GlycAmed</title>
+    <link rel="stylesheet" href="tableau-bord.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>GlycAmed</h1>
+                    <span class="logo-subtitle">Suivi Sucre & Caféine</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <nav class="main-nav">
+                    <ul class="nav-links">
+                        <li><a href="tableau-bord.html" class="nav-link">🏠 Tableau de Bord</a></li>
+                        <li><a href="mesures.html" class="nav-link">📊 Mes Mesures</a></li>
+                        <li><a href="journal.html" class="nav-link">📝 Journal</a></li>
+                        <li><a href="rapports.html" class="nav-link active">📈 Rapports</a></li>
+                        <li><a href="objectifs.html" class="nav-link">🎯 Objectifs</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">Mode Sombre</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-toggle" id="userToggle">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Utilisateur&background=28a745&color=fff" alt="Avatar">
+                        </div>
+                        <span class="user-name">Marie D.</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profil.html" class="dropdown-item">👤 Mon Profil</a>
+                        <a href="parametres.html" class="dropdown-item">⚙️ Paramètres</a>
+                        <a href="aide.html" class="dropdown-item">❓ Aide & Support</a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout">🚪 Déconnexion</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2>Rapports et Analyses</h2>
+                <p>Analyses détaillées de vos données sucre et caféine</p>
+            </div>
+
+            <!-- Report Period Selector -->
+            <section class="period-selector">
+                <div class="selector-card">
+                    <h3>Période d'analyse</h3>
+                    <div class="period-options">
+                        <div class="period-group">
+                            <label>Période</label>
+                            <select id="reportPeriod">
+                                <option value="7">7 derniers jours</option>
+                                <option value="30" selected>30 derniers jours</option>
+                                <option value="90">3 derniers mois</option>
+                                <option value="365">1 an</option>
+                                <option value="custom">Personnalisée</option>
+                            </select>
+                        </div>
+                        <div class="period-group custom-dates" id="customDates" style="display: none;">
+                            <label>Du</label>
+                            <input type="date" id="startDate">
+                            <label>au</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        <button class="btn-primary" id="generateReport">Générer le rapport</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+                <div class="cards-section">
+                    <div class="card">
+                        <div class="card-icon sugar">
+                            <i class="icon">🍬</i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Moyenne Sucre</h3>
+                            <p class="card-value">1.15 g/L</p>
+                            <p class="card-trend positive">↓ 8% vs période précédente</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon caffeine">
+                            <i class="icon">☕</i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Moyenne Caféine</h3>
+                            <p class="card-value">145 mg/jour</p>
+                            <p class="card-trend warning">↑ 12% vs période précédente</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon target">
+                            <i class="icon">🎯</i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Objectifs Atteints</h3>
+                            <p class="card-value">78%</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon alert">
+                            <i class="icon">📊</i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Stabilité</h3>
+                            <p class="card-value">85%</p>
+                            <p class="card-trend positive">Excellente régularité</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Charts -->
+            <section class="detailed-charts">
+                <div class="charts-section">
+                    <div class="chart-container large">
+                        <div class="chart-header">
+                            <h3>Évolution du Sucre Sanguin</h3>
+                            <div class="chart-actions">
+                                <button class="chart-btn active" data-chart="sugar-trend">Tendance</button>
+                                <button class="chart-btn" data-chart="sugar-distribution">Distribution</button>
+                            </div>
+                        </div>
+                        <canvas id="sugarTrendChart"></canvas>
+                    </div>
+
+                    <div class="chart-container large">
+                        <div class="chart-header">
+                            <h3>Consommation de Caféine</h3>
+                            <div class="chart-actions">
+                                <button class="chart-btn active" data-chart="caffeine-trend">Tendance</button>
+                                <button class="chart-btn" data-chart="caffeine-sources">Sources</button>
+                            </div>
+                        </div>
+                        <canvas id="caffeineTrendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Correlation Analysis -->
+            <section class="correlation-section">
+                <div class="section-header">
+                    <h3>Analyses de Corrélation</h3>
+                    <div class="section-actions">
+                        <select id="correlationType">
+                            <option value="sugar-symptoms">Sucre vs Symptômes</option>
+                            <option value="caffeine-sleep">Caféine vs Sommeil</option>
+                            <option value="meals-impact">Repas vs Niveaux</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="correlation-grid">
+                    <div class="correlation-chart">
+                        <canvas id="correlationChart"></canvas>
+                    </div>
+                    <div class="correlation-insights">
+                        <h4>Insights détectés</h4>
+                        <div class="insight-list">
+                            <div class="insight-item positive">
+                                <span class="insight-icon">✅</span>
+                                <div class="insight-content">
+                                    <strong>Corrélation positive:</strong> Niveaux de sucre stables après activité physique
+                                </div>
+                            </div>
+                            <div class="insight-item warning">
+                                <span class="insight-icon">⚠️</span>
+                                <div class="insight-content">
+                                    <strong>Attention:</strong> Caféine après 16h impacte la qualité du sommeil
+                                </div>
+                            </div>
+                            <div class="insight-item info">
+                                <span class="insight-icon">💡</span>
+                                <div class="insight-content">
+                                    <strong>Recommandation:</strong> Répartir la caféine sur la journée
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <div class="export-card">
+                    <h3>Exporter les Données</h3>
+                    <p>Téléchargez vos rapports pour les partager avec votre médecin</p>
+                    <div class="export-options">
+                        <button class="export-btn pdf">
+                            <span class="export-icon">📄</span>
+                            PDF Complet
+                        </button>
+                        <button class="export-btn excel">
+                            <span class="export-icon">📊</span>
+                            Excel (Données brutes)
+                        </button>
+                        <button class="export-btn print">
+                            <span class="export-icon">🖨️</span>
+                            Imprimer
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="aide.html">Aide</a>
+                    <a href="confidentialite.html">Confidentialité</a>
+                    <a href="conditions.html">Conditions d'utilisation</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2023 GlycAmed. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="rapports.js"></script>
+   
+</body>
+</html>
